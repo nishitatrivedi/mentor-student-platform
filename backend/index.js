@@ -24,11 +24,23 @@ const pool = new Pool({
   },
 });
 
+const allowedOrigins = [
+  "https://mentor-student-platform-git-master-nishitatrivedi.vercel.app",
+  "https://mentor-student-platform-kuwdmxcjt-nishitatrivedi.vercel.app",
+  "https://mentor-student-platform-pk49rpx5k-nishitatrivedi.vercel.app",
+];
+
 app.use(cors({
-  origin: process.env.CLIENT_URL,
+  origin: allowedOrigins,
   credentials: true,
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  allowedHeaders: ["Content-Type", "Authorization"],
 }));
 
+app.options(/.*/, cors({
+  origin: allowedOrigins,
+  credentials: true,
+}));
 app.use(express.json());
 
 app.use("/api/auth", authRoutes);
@@ -38,7 +50,7 @@ app.use("/api/messages", messageRoutes);
 
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL,
+    origin: allowedOrigins,
     credentials: true,
     methods: ["GET", "POST"],
   },
