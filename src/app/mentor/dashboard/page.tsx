@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 
-const API_URL = "http://https://mentor-space-backend.onrender.com";
+const API_URL = "https://mentor-space-backend.onrender.com";
 
 type Session = {
   id: string;
