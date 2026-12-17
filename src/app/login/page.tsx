@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
-const API_URL = "http://localhost:5000";
+const API_URL = "http://https://mentor-space-backend.onrender.com";
 
 export default function LoginPage() {
   const router = useRouter();

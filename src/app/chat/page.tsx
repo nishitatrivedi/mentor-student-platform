@@ -6,7 +6,7 @@ import { useSearchParams } from "next/navigation";
 import { socket } from "../lib/socket";
 
 const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+  process.env.NEXT_PUBLIC_API_URL || "http://https://mentor-space-backend.onrender.com";
 
 const DEFAULT_SESSION_ID =
   "d9dca148-2b7e-42c5-8fe1-f6fa25b31164";
